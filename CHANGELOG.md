@@ -39,6 +39,7 @@ All notable changes to this project are documented here. The format follows
 - Intermittent database errors in the test suite (SQLite connection pooling).
 - A malformed login token now returns 401 instead of a server error.
 - Stale status markers in the STP traceability matrix.
+- The governance sign-off log line records the approver's account ID instead of their email.
 
 ### Engine (first milestone)
 - **`fairness-core` engine** — Disparate Impact, Statistical Parity Difference, Equalized Odds,

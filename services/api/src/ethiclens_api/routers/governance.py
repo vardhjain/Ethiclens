@@ -78,7 +78,7 @@ async def sign_off(
         raise HTTPException(status.HTTP_409_CONFLICT, "Audit changed during approval")
     await db.commit()
     await db.refresh(obj)
-    _log.info("DEPLOYMENT CLEARANCE: session %s signed off by %s", session_id, user.email)
+    _log.info("DEPLOYMENT CLEARANCE: session %s signed off by user %s", session_id, user.id)
     return obj
 
 
