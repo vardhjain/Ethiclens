@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from datetime import UTC, datetime
 from uuid import UUID
 
@@ -73,6 +74,27 @@ async def test_approver_cannot_sign_off_own_audit(client: AsyncClient, auth) -> 
         f"/api/sessions/{session_id}/sign-off", headers=approver, json={"note": "Self"}
     )
     assert response.status_code == 403
+
+
+async def test_sign_off_log_identifies_approver_without_email(
+    client: AsyncClient, auth, caplog: pytest.LogCaptureFixture
+) -> None:
+    owner = await auth(client, "log-owner@example.com")
+    approver = await auth(client, "log-approver@example.com", "governance_approver")
+    approver_id = (await client.get("/api/auth/me", headers=approver)).json()["id"]
+    session_id = await _session(client, owner)
+    await _complete(client, owner, session_id)
+
+    with caplog.at_level(logging.INFO, logger="ethiclens.governance"):
+        signed = await client.post(
+            f"/api/sessions/{session_id}/sign-off", headers=approver, json={"note": "ok"}
+        )
+    assert signed.status_code == 200
+    messages = [r.getMessage() for r in caplog.records if r.name == "ethiclens.governance"]
+    assert len(messages) == 1
+    assert session_id in messages[0]
+    assert approver_id in messages[0]
+    assert "log-approver@example.com" not in caplog.text
 
 
 async def test_signed_off_audit_has_verifiable_fingerprint_and_is_frozen(
