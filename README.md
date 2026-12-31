@@ -9,11 +9,9 @@ groups of people unfairly, shows how to fix it, and records who signed off on th
 Designed for compliance officers as well as ML engineers, with EU AI Act and EEOC audit
 requirements in mind.
 
-**[▶ Try the hosted agent](https://ethiclens-dun.vercel.app)** &nbsp;·&nbsp;
 **[▶ Try the Gradio demo](https://huggingface.co/spaces/vardhjain20/Ethiclens)** &nbsp;·&nbsp;
 **[📖 Docs](https://vardhjain.github.io/Ethiclens/)**
 
-[![Live Agent](https://img.shields.io/badge/agent-live%20on%20Vercel-blue)](https://ethiclens-dun.vercel.app)
 [![Live Demo](https://img.shields.io/badge/%F0%9F%A4%97-Live%20Demo-yellow)](https://huggingface.co/spaces/vardhjain20/Ethiclens)
 [![ci-python](https://github.com/vardhjain/Ethiclens/actions/workflows/ci-python.yml/badge.svg)](https://github.com/vardhjain/Ethiclens/actions/workflows/ci-python.yml)
 [![golden-audit](https://github.com/vardhjain/Ethiclens/actions/workflows/golden-audit.yml/badge.svg)](https://github.com/vardhjain/Ethiclens/actions/workflows/golden-audit.yml)
@@ -45,20 +43,21 @@ and people are harmed. EthicLens answers three questions about such a system:
 3. **Who approved it?** A reviewer signs off on the audit, which then locks, leaving a permanent
    record alongside a PDF report.
 
-There is also a **hosted assistant**: upload a CSV and, about a minute later, read a
-plain-English report and ask follow-up questions about it.
+There is also an **AI assistant**: upload a CSV and, about a minute later, read a
+plain-English report and ask follow-up questions about it. Its hosted version is currently offline.
 
 ## Try it
 
 | | |
 |---|---|
-| 🤖 **[Hosted agent](https://ethiclens-dun.vercel.app)** | Upload a CSV or pick a built-in dataset; get a narrated audit and a Q&A chat. No install. |
 | ▶ **[Gradio demo](https://huggingface.co/spaces/vardhjain20/Ethiclens)** | Audit a deliberately biased model and apply a fix, in the browser. |
 | 📖 **[Documentation](https://vardhjain.github.io/Ethiclens/)** | Method, design decisions, and limitations. |
 | 🧾 **Sample outputs** | [Scorecard PDF](docs/sample-scorecard.pdf) · [Model Card](docs/sample-model-card.md) · [Datasheet](docs/sample-datasheet.md) |
 
-The hosted demo runs on free tiers, so the first request after a quiet period can take a few
-seconds to wake up.
+The Gradio demo sleeps when idle, so it can take a little while to start.
+
+The hosted agent (upload a CSV, get a narrated audit and a Q&A chat) is **currently offline**: its
+API is not running, so audits on its website will not work. The code is all in this repository.
 
 ## Key terms
 
@@ -221,7 +220,11 @@ Insufficient evidence is reported as unavailable rather than silently coerced to
 
 ## 🤖 The hosted agent
 
-**[ethiclens-dun.vercel.app](https://ethiclens-dun.vercel.app)** — upload a predictions CSV (or
+> [!NOTE]
+> The hosted version is currently offline because its API is not running. This section describes
+> how the agent works.
+
+Upload a predictions CSV (or
 pick one of three built-in demo datasets) and get a bias audit with confidence intervals, a
 plain-English narrative, ranked mitigation recommendations, and a grounded Q&A chat, in about a
 minute. It's a brain on top of the same `fairness-core` engine described above — an agentic layer,
@@ -335,7 +338,7 @@ The benchmark uploads its actual outputs as downloadable CI artifacts.
 
 ## Demos and notebook
 
-- 🤖 **[Hosted agent](https://ethiclens-dun.vercel.app)** — the full agentic flow described above:
+- 🤖 **Hosted agent (currently offline)** — the full agentic flow described above:
   upload a CSV or pick a canned dataset (COMPAS, Adult Income, or a synthetic hiring screen), get a
   narrated audit and grounded chat.
 - ▶ **[Gradio demo](https://huggingface.co/spaces/vardhjain20/Ethiclens)** — the original workbench

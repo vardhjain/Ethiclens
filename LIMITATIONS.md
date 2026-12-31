@@ -56,7 +56,8 @@ findings on them say nothing about *your* model on *your* population. Re-run on 
 governed data before drawing conclusions.
 
 ## 9. The hosted agent is a demonstration deployment, not production infrastructure
-The live agent (Cloud Run + Supabase + Vercel, see
+**The hosted agent is currently offline: its API is not running.** When deployed, the agent
+(Cloud Run + Supabase + Vercel, see
 [`DEPLOYMENT.md`](https://github.com/vardhjain/Ethiclens/blob/main/DEPLOYMENT.md)) runs on free
 tiers with **no uptime guarantee**. Cloud Run scales to zero between requests, so the first
 request after idle time pays a cold-start cost (a few seconds). Treat it as a portfolio artifact
